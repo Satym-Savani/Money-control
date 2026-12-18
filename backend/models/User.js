@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
+const BCRYPT_HASH_REGEX = /^\$2[aby]\$\d{2}\$/;
+
 const userSchema = new mongoose.Schema({
   username: {
     type: String,
@@ -27,14 +29,41 @@ const userSchema = new mongoose.Schema({
   timestamps: true,
 });
 
-// Store password in plain-text as requested (Note: This is a security risk for production)
-userSchema.pre('save', function (next) {
-  next();
+// Exclude password hash when serializing user documents to JSON
+userSchema.set('toJSON', {
+  transform: (_doc, ret) => {
+    delete ret.password;
+    return ret;
+  },
 });
 
-// Compare password method using direct string comparison
+// Hash password with bcrypt before saving so plain-text passwords are never stored
+userSchema.pre('save', async function () {
+  if (!this.isModified('password') || BCRYPT_HASH_REGEX.test(this.password)) {
+    return;
+  }
+
+  const salt = await bcrypt.genSalt(10);
+  this.password = await bcrypt.hash(this.password, salt);
+});
+
+// Compare entered password against stored bcrypt hash (and transparently upgrade legacy plain-text passwords)
 userSchema.methods.matchPassword = async function (enteredPassword) {
-  return enteredPassword === this.password;
+  if (!this.password) {
+    return false;
+  }
+
+  if (BCRYPT_HASH_REGEX.test(this.password)) {
+    return bcrypt.compare(enteredPassword, this.password);
+  }
+
+  if (enteredPassword === this.password) {
+    this.markModified('password');
+    await this.save();
+    return true;
+  }
+
+  return false;
 };
 
 module.exports = mongoose.model('User', userSchema);

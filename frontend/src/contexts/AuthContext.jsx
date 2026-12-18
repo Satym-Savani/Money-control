@@ -27,7 +27,7 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [currency, setCurrencyState] = useState('INR');
-  const [theme, setThemeState] = useState('dark');
+  const [theme, setThemeState] = useState('light');
   
   // Dynamic live exchange rates relative to base INR
   const [rates, setRates] = useState({
@@ -47,7 +47,7 @@ export const AuthProvider = ({ children }) => {
     }
     const storedCurrency = localStorage.getItem('currency') || 'INR';
     setCurrencyState(storedCurrency);
-    const storedTheme = localStorage.getItem('theme') || 'dark';
+    const storedTheme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
     setThemeState(storedTheme);
     if (storedTheme === 'dark') {
       document.documentElement.classList.add('dark');
