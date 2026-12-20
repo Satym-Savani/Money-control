@@ -47,13 +47,9 @@ export const AuthProvider = ({ children }) => {
     }
     const storedCurrency = localStorage.getItem('currency') || 'INR';
     setCurrencyState(storedCurrency);
-    const storedTheme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
-    setThemeState(storedTheme);
-    if (storedTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    localStorage.removeItem('theme');
+    setThemeState('light');
+    document.documentElement.classList.remove('dark');
 
     // Fetch daily live rates relative to base INR
     const fetchLiveRates = async () => {
@@ -86,7 +82,6 @@ export const AuthProvider = ({ children }) => {
   const toggleTheme = () => {
     const newTheme = theme === 'dark' ? 'light' : 'dark';
     setThemeState(newTheme);
-    localStorage.setItem('theme', newTheme);
     if (newTheme === 'dark') {
       document.documentElement.classList.add('dark');
     } else {
