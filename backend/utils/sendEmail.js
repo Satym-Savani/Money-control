@@ -23,7 +23,7 @@ function getTransporter() {
   });
 }
 
-async function sendOtpEmail(toEmail, otp) {
+async function sendOtpEmail(toEmail, otp, purpose = "register") {
   const user = process.env.EMAIL_USER ? process.env.EMAIL_USER.trim() : "";
   const transporter = getTransporter();
 
@@ -34,17 +34,25 @@ async function sendOtpEmail(toEmail, otp) {
   }
 
   const fromAddress = `"Money Control" <${user}>`;
+  const isLogin = purpose === "login";
+  const subject = isLogin
+    ? `${otp} is your Money Control login code`
+    : `${otp} is your Money Control verification code`;
+  const heading = isLogin ? "Verify your login" : "Verify your email";
+  const introText = isLogin
+    ? "Your 6-digit login verification code is:"
+    : "Your 6-digit verification code is:";
 
   try {
     const info = await transporter.sendMail({
       from: fromAddress,
       to: toEmail,
-      subject: `${otp} is your Money Control verification code`,
-      text: `Your Money Control verification code is: ${otp}\n\nThis code will expire in 10 minutes. If you did not request this, please ignore this email.`,
+      subject,
+      text: `${introText} ${otp}\n\nThis code will expire in 10 minutes. If you did not request this, please ignore this email.`,
       html: `
         <div style="font-family:Arial,sans-serif;max-width:420px;margin:auto;padding:24px;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;">
-          <h2 style="color:#0f172a;margin-top:0;font-size:20px;">Verify your email</h2>
-          <p style="color:#475569;font-size:14px;line-height:1.5;">Your 6-digit verification code is:</p>
+          <h2 style="color:#0f172a;margin-top:0;font-size:20px;">${heading}</h2>
+          <p style="color:#475569;font-size:14px;line-height:1.5;">${introText}</p>
           <div style="text-align:center;margin:24px 0;padding:16px;background:#f8fafc;border-radius:8px;border:1px dashed #cbd5e1;">
             <h1 style="letter-spacing:6px;margin:0;color:#059669;font-size:32px;font-family:monospace;">${otp}</h1>
           </div>

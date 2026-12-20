@@ -111,12 +111,19 @@ export const AuthProvider = ({ children }) => {
     return Number(amountInUSD) * rate;
   };
 
-  const login = async (email, password) => {
-    const response = await api.post('/auth/login', { email, password });
+  const sendLoginOtp = async (email, password) => {
+    const response = await api.post('/auth/login-send-otp', { email, password });
+    return response.data;
+  };
+
+  const verifyLoginOtp = async (email, password, otp) => {
+    const response = await api.post('/auth/login-verify-otp', { email, password, otp });
     setUser(response.data);
     localStorage.setItem('user', JSON.stringify(response.data));
     return response.data;
   };
+
+  const login = verifyLoginOtp;
 
   const sendOtp = async (email) => {
     const response = await api.post('/auth/send-otp', { email });
@@ -138,7 +145,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, verifyOtp, logout, currency, setCurrency, formatAmount, CURRENCY_SYMBOLS, theme, toggleTheme, convertToBase, convertFromBase, rates, sendOtp }}>
+    <AuthContext.Provider value={{ user, loading, login, sendLoginOtp, verifyLoginOtp, register, verifyOtp, logout, currency, setCurrency, formatAmount, CURRENCY_SYMBOLS, theme, toggleTheme, convertToBase, convertFromBase, rates, sendOtp }}>
       {!loading && children}
     </AuthContext.Provider>
   );

@@ -458,56 +458,58 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
       {/* Welcome header with dynamic Month/Year switcher */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900/40 p-6 rounded-2xl border border-slate-200 dark:border-slate-800/80 shadow-sm dark:shadow-none backdrop-blur-md transition-colors duration-200">
-        <div>
-          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white dark:bg-slate-900/40 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800/80 shadow-sm dark:shadow-none backdrop-blur-md transition-colors duration-200">
+        <div className="min-w-0">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
             <span>Finance Overview</span>
-            <TrendingUp className="h-6 w-6 text-brand-500 animate-pulse" />
+            <TrendingUp className="h-5 w-5 sm:h-6 sm:w-6 text-brand-500 animate-pulse shrink-0" />
           </h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-1">Real-time breakdown of your income and expenditures.</p>
+          <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-1">Real-time breakdown of your income and expenditures.</p>
         </div>
 
         {/* Dynamic Month Navigation & Statement Controls */}
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800/80 px-4 py-2 rounded-xl text-slate-800 dark:text-white shadow-inner transition-colors duration-200">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0">
+          <div className="flex items-center justify-between sm:justify-center gap-2 sm:gap-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800/80 px-2.5 sm:px-4 py-2 rounded-xl text-slate-800 dark:text-white shadow-inner transition-colors duration-200 w-full sm:w-auto">
             <button
               onClick={handlePrevMonth}
-              className="hover:text-brand-500 transition-colors p-1 flex items-center justify-center cursor-pointer"
+              className="hover:text-brand-500 transition-colors p-1 flex items-center justify-center cursor-pointer shrink-0"
               title="Previous Month"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
-            <span className="text-sm font-extrabold tracking-wider uppercase min-w-[140px] text-center select-none text-slate-700 dark:text-slate-200">
+            <span className="text-xs sm:text-sm font-extrabold tracking-wider uppercase sm:min-w-[140px] text-center select-none text-slate-700 dark:text-slate-200 whitespace-nowrap">
               {selectedDate.toLocaleString('default', { month: 'long', year: 'numeric' })}
             </span>
             <button
               onClick={handleNextMonth}
-              className="hover:text-brand-500 transition-colors p-1 flex items-center justify-center cursor-pointer"
+              className="hover:text-brand-500 transition-colors p-1 flex items-center justify-center cursor-pointer shrink-0"
               title="Next Month"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
           </div>
 
-          <Link
-            to="/upload-receipt"
-            className="bg-brand-500/15 hover:bg-brand-500/25 text-brand-600 dark:text-brand-400 border border-brand-500/30 px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all cursor-pointer shadow-sm hover:shadow-md"
-            title="Scan Receipt with AI"
-          >
-            <ScanLine className="h-4.5 w-4.5" />
-            <span className="hidden sm:inline">Scan Receipt</span>
-          </Link>
+          <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
+            <Link
+              to="/upload-receipt"
+              className="bg-brand-500/15 hover:bg-brand-500/25 text-brand-600 dark:text-brand-400 border border-brand-500/30 px-3 sm:px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2 transition-all cursor-pointer shadow-sm hover:shadow-md whitespace-nowrap"
+              title="Scan Receipt with AI"
+            >
+              <ScanLine className="h-4 w-4 shrink-0" />
+              <span>Scan Receipt</span>
+            </Link>
 
-          <button
-            onClick={handleDownloadStatement}
-            className="bg-brand-500 hover:bg-brand-600 text-slate-950 px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all cursor-pointer shadow-md shadow-brand-500/10 hover:shadow-brand-500/20 active:translate-y-0.5 border border-brand-500/10"
-            title="Download Full Monthly Statement PDF"
-          >
-            <FileDown className="h-4.5 w-4.5" />
-            <span className="hidden sm:inline">Statement</span>
-          </button>
+            <button
+              onClick={handleDownloadStatement}
+              className="bg-brand-500 hover:bg-brand-600 text-slate-950 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2 transition-all cursor-pointer shadow-md shadow-brand-500/10 hover:shadow-brand-500/20 active:translate-y-0.5 border border-brand-500/10 whitespace-nowrap"
+              title="Download Full Monthly Statement PDF"
+            >
+              <FileDown className="h-4 w-4 shrink-0" />
+              <span>Statement</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -559,13 +561,13 @@ const Dashboard = () => {
       {/* Visual Analytics Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Side: Dynamic Interactive Calendar & Selected Day Details */}
-        <div className="lg:col-span-2 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 backdrop-blur-md rounded-xl p-6 relative flex flex-col md:flex-row gap-6 shadow-sm dark:shadow-none transition-colors duration-200">
+        <div className="lg:col-span-2 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 backdrop-blur-md rounded-xl p-4 sm:p-6 relative flex flex-col md:flex-row gap-6 shadow-sm dark:shadow-none transition-colors duration-200 min-w-0">
           
           {/* Calendar Portion */}
-          <div className="flex-1 space-y-4">
-            <div className="flex items-center justify-between">
+          <div className="flex-1 space-y-4 min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Activity className="h-5 w-5 text-brand-500 dark:text-brand-400" />
+                <Activity className="h-5 w-5 text-brand-500 dark:text-brand-400 shrink-0" />
                 <span>Daily Spending Intensity</span>
               </h2>
               <span className="text-xs text-slate-500">
@@ -580,7 +582,7 @@ const Dashboard = () => {
             {/* Square Heatmap Calendar Grid */}
             <div>
               {/* Weekday Headers */}
-              <div className="grid grid-cols-7 gap-2 text-center text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">
+              <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">
                 <span>Sun</span>
                 <span>Mon</span>
                 <span>Tue</span>
@@ -591,7 +593,7 @@ const Dashboard = () => {
               </div>
 
               {/* Calendar Grid Cells */}
-              <div className="grid grid-cols-7 gap-2">
+              <div className="grid grid-cols-7 gap-1 sm:gap-2">
                 {/* Previous Month Offsets (Blank spacers) */}
                 {Array.from({ length: new Date(selectedYear, selectedMonth, 1).getDay() }).map((_, idx) => (
                   <div
@@ -791,12 +793,12 @@ const Dashboard = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Side: Recent Transactions for Selected Month */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 backdrop-blur-md rounded-xl p-6 shadow-sm dark:shadow-none transition-colors duration-200">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white">Monthly Transactions</h2>
+          <div className="bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 backdrop-blur-md rounded-xl p-4 sm:p-6 shadow-sm dark:shadow-none transition-colors duration-200">
+            <div className="flex items-center justify-between gap-2 mb-6">
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Monthly Transactions</h2>
               <Link
                 to="/transactions"
-                className="text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 text-sm font-semibold flex items-center gap-1 transition-colors"
+                className="text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 text-sm font-semibold flex items-center gap-1 transition-colors whitespace-nowrap shrink-0"
               >
                 <span>Manage All</span>
                 <ArrowRight className="h-4 w-4" />
@@ -816,14 +818,14 @@ const Dashboard = () => {
             ) : (
               <div className="divide-y divide-slate-100 dark:divide-slate-800">
                 {monthlyTransactions.slice(0, 5).map((t) => (
-                  <div key={t._id} className="py-4 flex items-center justify-between group">
-                    <div className="flex items-center space-x-3">
-                      <div className={`p-2.5 rounded-lg ${t.type === 'income' ? 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400' : 'bg-rose-500/10 text-rose-500 dark:text-rose-400'}`}>
+                  <div key={t._id} className="py-4 flex items-center justify-between gap-2 group">
+                    <div className="flex items-center space-x-3 min-w-0">
+                      <div className={`p-2.5 rounded-lg shrink-0 ${t.type === 'income' ? 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400' : 'bg-rose-500/10 text-rose-500 dark:text-rose-400'}`}>
                         {t.type === 'income' ? <ArrowUpRight className="h-5 w-5" /> : <ArrowDownRight className="h-5 w-5" />}
                       </div>
-                      <div>
-                        <p className="text-sm font-semibold text-slate-800 dark:text-white">{t.title}</p>
-                        <div className="flex items-center gap-2 mt-1">
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-slate-800 dark:text-white truncate">{t.title}</p>
+                        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-1">
                           <span className="text-xs text-slate-500 flex items-center gap-1">
                             <Calendar className="h-3 w-3" />
                             {new Date(t.date).toLocaleDateString()}
@@ -845,7 +847,7 @@ const Dashboard = () => {
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center space-x-4">
+                    <div className="flex items-center space-x-2 sm:space-x-4 shrink-0">
                       <span className={`text-sm font-bold ${t.type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-350'}`}>
                         {t.type === 'income' ? '+' : '-'}{formatAmount(t.amount)}
                       </span>
